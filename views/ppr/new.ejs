@@ -1,0 +1,135 @@
+<% layout("layout/boilerplate") %>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="page-header text-center mb-5">
+                <h1 class="display-5 fw-bold text-primary mb-3">
+                    <i class="fas fa-plus-circle me-3"></i>Add New Paper
+                </h1>
+                <p class="lead text-muted">Contribute to our growing database of question papers</p>
+            </div>
+            
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-primary text-white py-4">
+                    <h4 class="mb-0">
+                        <i class="fas fa-file-upload me-2"></i>Paper Information
+                    </h4>
+                </div>
+                
+                <div class="card-body p-4">
+                    <!-- Keep original form exactly as it was -->
+                    <form method="post" action="/add" class="needs-validation" novalidate>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label for="course" class="form-label fw-semibold">
+                                    <i class="fas fa-graduation-cap me-2 text-primary"></i>Course
+                                </label>
+                                <input name="ppr[course]" id="course" type="text" class="form-control" 
+                                       placeholder="please type in small alphabets" required>
+                                <div class="valid-feedback">looks good</div>
+                                <div class="invalid-feedback">Please provide a valid course.</div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label for="branch" class="form-label fw-semibold">
+                                    <i class="fas fa-code-branch me-2 text-primary"></i>Branch
+                                </label>
+                                <input name="ppr[branch]" id="branch" type="text" class="form-control" 
+                                       placeholder="please type in small alphabets" required>
+                                <div class="valid-feedback">looks good</div>
+                                <div class="invalid-feedback">Please provide a valid branch.</div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <label for="semester" class="form-label fw-semibold">
+                                    <i class="fas fa-calendar-alt me-2 text-primary"></i>Semester
+                                </label>
+                                <input name="ppr[semester]" id="semester" class="form-control" required>
+                                <div class="invalid-feedback">Semester should be valid</div>
+                            </div>
+                            
+                            <div class="col-md-8">
+                                <label for="scheme" class="form-label fw-semibold">
+                                    <i class="fas fa-sitemap me-2 text-primary"></i>Scheme
+                                </label>
+                                <input name="ppr[scheme]" id="scheme" placeholder="Type in numbers" type="text" class="form-control" required>
+                                <div class="valid-feedback">Scheme should be valid</div>
+                                <div class="invalid-feedback">Please provide a valid scheme.</div>
+                            </div>
+                            
+                            <div class="col-12">
+                                <label for="subName" class="form-label fw-semibold">
+                                    <i class="fas fa-book me-2 text-primary"></i>Subject Name
+                                </label>
+                                <input name="ppr[subName]" id="subName" placeholder="please type in small alphabets" type="text" class="form-control" required>
+                                <div class="valid-feedback">please ensure spaces</div>
+                                <div class="invalid-feedback">Please provide a valid subject name.</div>
+                            </div>
+                            
+                            <div class="col-12">
+                                <label for="subCode" class="form-label fw-semibold">
+                                    <i class="fas fa-hashtag me-2 text-primary"></i>Subject Code
+                                </label>
+                                <input name="ppr[subCode]" id="subCode" placeholder="please type in small alphabets" type="text" class="form-control" required>
+                                <div class="valid-feedback">please ensure spaces</div>
+                                <div class="invalid-feedback">Please provide a valid subject code.</div>
+                            </div>
+                            
+                            <div class="col-12">
+                                <label for="image" class="form-label fw-semibold">
+                                    <i class="fas fa-image me-2 text-primary"></i>Image Link
+                                </label>
+                                <input name="ppr[image]" id="image" type="text" class="form-control" placeholder="https://example.com/image.jpg">
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Provide a direct link to the question paper image
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions text-center mt-5">
+                            <button class="btn btn-primary btn-lg px-5 add-btn" type="submit">
+                                <i class="fas fa-plus-circle me-2"></i>Add Paper
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Help Section -->
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0 text-primary">
+                        <i class="fas fa-question-circle me-2"></i>Guidelines
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="fw-bold text-success">
+                                <i class="fas fa-check-circle me-2"></i>Best Practices
+                            </h6>
+                            <ul class="list-unstyled small">
+                                <li>✓ Use lowercase for all text fields</li>
+                                <li>✓ Double-check subject codes</li>
+                                <li>✓ Ensure image URLs are accessible</li>
+                                <li>✓ Use current scheme years</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="fw-bold text-info">
+                                <i class="fas fa-file-alt me-2"></i>Supported Formats
+                            </h6>
+                            <div class="d-flex gap-2">
+                                <span class="badge bg-primary">JPG</span>
+                                <span class="badge bg-primary">PNG</span>
+                                <span class="badge bg-primary">PDF</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

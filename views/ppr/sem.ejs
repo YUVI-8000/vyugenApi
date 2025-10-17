@@ -1,0 +1,65 @@
+<% layout("layout/boilerplate") %>
+
+<div class="container py-5">
+    <div class="page-header text-center mb-5">
+        <h1 class="display-4 fw-bold text-primary mb-3">
+            <i class="fas fa-calendar-alt me-3"></i>Select Semester
+        </h1>
+        <p class="lead text-muted">
+            <span class="text-primary fw-bold"><%= cr.toUpperCase() %></span> | 
+            <span class="text-success fw-bold"><%= br.toUpperCase() %></span>
+        </p>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="/ppr">Courses</a></li>
+                <li class="breadcrumb-item"><a href="/<%= cr %>"><%= cr.toUpperCase() %></a></li>
+                <li class="breadcrumb-item active"><%= br.toUpperCase() %></li>
+            </ol>
+        </nav>
+    </div>
+    
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <% if (sem && sem.length > 0) { %>
+                <div class="row g-4">
+                    <% for(let s of sem){ %>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="semester-card">
+                                <a href="/<%= cr %>/<%= br %>/<%= s %>" class="text-decoration-none">
+                                    <div class="card border-0 shadow-sm hover-lift h-100">
+                                        <div class="card-body p-4 text-center">
+                                            <div class="semester-number mb-3">
+                                                <div class="number-circle bg-info text-white">
+                                                    <%= s %>
+                                                </div>
+                                            </div>
+                                            <h4 class="fw-bold mb-3 text-dark">Semester <%= s %></h4>
+                                            <p class="text-muted mb-4">Browse semester <%= s %> papers</p>
+                                            <div class="semester-arrow text-info">
+                                                <i class="fas fa-arrow-right"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+            <% } else { %>
+                <div class="text-center py-5">
+                    <i class="fas fa-calendar-alt text-muted mb-4" style="font-size: 4rem;"></i>
+                    <h3 class="text-muted">No Semesters Available</h3>
+                    <p class="text-muted">No semesters found for <%= cr.toUpperCase() %> - <%= br.toUpperCase() %>.</p>
+                    <div class="mt-4">
+                        <a href="/<%= cr %>" class="btn btn-outline-primary me-3">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Branches
+                        </a>
+                        <a href="/new" class="btn btn-primary">
+                            <i class="fas fa-plus me-2"></i>Add Paper
+                        </a>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,675 @@
+<% layout("/layout/boilerplate") %>
+
+<!-- Hero Section -->
+<main class="hero-section">
+    <div class="hero-bg"></div>
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <div class="hero-badge mb-4">
+                        <span class="badge bg-success fs-6 px-3 py-2">
+                            <i class="fas fa-rocket me-2"></i>AI-Powered Platform
+                        </span>
+                    </div>
+                    
+                    <h1 class="hero-title mb-4">
+                        VYU<span class="text-warning">Gen</span> API
+                        <span class="d-block text-success hero-subtitle">
+                            Document Intelligence Platform
+                        </span>
+                    </h1>
+                    
+                    <p class="lead text-white mb-5">
+                        Transform academic documents with AI-powered extraction, analysis, and search. 
+                        Built for EdTech companies, universities, and researchers worldwide.
+                    </p>
+                    
+                    <!-- Dual Search Interface -->
+                    <div class="hero-search mb-5">
+                        <div class="row g-3">
+                            <div class="col-lg-6">
+                                <form method="post" action="/search" class="search-form">
+                                    <div class="input-group input-group-lg">
+                                        <input type="text" name="sub" class="form-control border-0" 
+                                               placeholder="Search by subject...">
+                                        <button class="btn btn-success fw-bold" type="submit">
+                                            <i class="fas fa-search me-2"></i>Search
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="col-lg-6">
+                                <form method="get" action="/ml-search" class="search-form">
+                                    <div class="input-group input-group-lg">
+                                        <input type="text" name="query" class="form-control border-0" 
+                                               placeholder="Ask AI anything...">
+                                        <button class="btn btn-warning fw-bold" type="submit">
+                                            <i class="fas fa-brain me-2"></i>AI Search
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-cta mb-5">
+                        <a href="#pricing" class="btn btn-warning btn-lg me-3 vyugen-btn">
+                            <i class="fas fa-rocket me-2"></i>Start Free Trial
+                        </a>
+                        <a href="#api-docs" class="btn btn-outline-light btn-lg vyugen-btn">
+                            <i class="fas fa-book me-2"></i>View API Docs
+                        </a>
+                    </div>
+                    
+                    <div class="hero-stats">
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <div class="stat-card">
+                                    <div class="fs-2 fw-bold text-warning">10K+</div>
+                                    <div class="small text-light">Documents</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-card">
+                                    <div class="fs-2 fw-bold text-success">99.9%</div>
+                                    <div class="small text-light">Accuracy</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-card">
+                                    <div class="fs-2 fw-bold text-info">&lt;2s</div>
+                                    <div class="small text-light">Response</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="hero-visual">
+                    <div class="api-showcase">
+                        <div class="code-window">
+                            <div class="window-header">
+                                <div class="window-controls">
+                                    <span class="control red"></span>
+                                    <span class="control yellow"></span>
+                                    <span class="control green"></span>
+                                </div>
+                                <div class="window-title">VYUGen API Response</div>
+                            </div>
+                            <div class="code-content">
+                                <pre class="text-success mb-0"><code>{
+  "status": "success",
+  "document_id": "doc_12345",
+  "extracted_text": "Machine Learning fundamentals...",
+  "analysis": {
+    "topics": ["AI", "Neural Networks", "Deep Learning"],
+    "difficulty": "Advanced",
+    "word_count": 8547,
+    "key_concepts": [...],
+    "confidence": 0.98
+  },
+  "search_results": [
+    {
+      "relevance": 0.95,
+      "excerpt": "Advanced neural network architectures...",
+      "page": 15
+    }
+  ],
+  "processing_time": "1.2s"
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- API Pipeline Section -->
+<section class="pipeline-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-success mb-3">How VYUGen API Works</h2>
+            <p class="lead text-muted">Three simple steps to unlock document intelligence</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="pipeline-card text-center">
+                    <div class="pipeline-icon mb-4">
+                        <div class="icon-circle bg-success">
+                            <i class="fas fa-upload fs-1 text-white"></i>
+                        </div>
+                        <div class="pipeline-line"></div>
+                    </div>
+                    <h3 class="fw-bold mb-3">1. Upload Documents</h3>
+                    <p class="text-muted">Send your academic papers via secure API endpoint. Supports PDF, DOC, and image formats.</p>
+                    <div class="code-snippet">
+                        <code>POST /api/upload</code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="pipeline-card text-center">
+                    <div class="pipeline-icon mb-4">
+                        <div class="icon-circle bg-warning">
+                            <i class="fas fa-brain fs-1 text-white"></i>
+                        </div>
+                        <div class="pipeline-line"></div>
+                    </div>
+                    <h3 class="fw-bold mb-3">2. AI Analysis</h3>
+                    <p class="text-muted">Our AI extracts text, identifies topics, analyzes difficulty, and generates insights.</p>
+                    <div class="code-snippet">
+                        <code>GET /api/analyze/{id}</code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="pipeline-card text-center">
+                    <div class="pipeline-icon mb-4">
+                        <div class="icon-circle bg-info">
+                            <i class="fas fa-search fs-1 text-white"></i>
+                        </div>
+                    </div>
+                    <h3 class="fw-bold mb-3">3. Intelligent Search</h3>
+                    <p class="text-muted">Query processed documents with semantic search and get relevant results instantly.</p>
+                    <div class="code-snippet">
+                        <code>POST /api/search</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- API Endpoints Section -->
+<section id="api-docs" class="api-section py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-success mb-3">Powerful API Endpoints</h2>
+            <p class="lead text-muted">Everything you need to build intelligent document processing applications</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="api-card h-100">
+                    <div class="card border-0 shadow-lg h-100">
+                        <div class="card-header bg-success text-white">
+                            <div class="d-flex align-items-center">
+                                <span class="method-badge bg-warning text-dark me-3">POST</span>
+                                <h5 class="mb-0 fw-bold">/api/upload</h5>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <p class="text-muted mb-3">Upload and process academic documents with AI-powered extraction</p>
+                            <div class="endpoint-features mb-4">
+                                <div class="feature-item mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>Multi-format support
+                                </div>
+                                <div class="feature-item mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>Automatic text extraction
+                                </div>
+                                <div class="feature-item mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>Metadata analysis
+                                </div>
+                            </div>
+                            <div class="code-example">
+                                <small class="text-muted">Example:</small>
+                                <pre class="bg-dark text-light p-3 rounded mt-2"><code>curl -X POST /api/upload \
+  -F "file=@paper.pdf" \
+  -H "Authorization: Bearer token"</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="api-card h-100">
+                    <div class="card border-0 shadow-lg h-100">
+                        <div class="card-header bg-success text-white">
+                            <div class="d-flex align-items-center">
+                                <span class="method-badge bg-info me-3">GET</span>
+                                <h5 class="mb-0 fw-bold">/api/analyze</h5>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <p class="text-muted mb-3">Get comprehensive AI analysis of processed documents</p>
+                            <div class="endpoint-features mb-4">
+                                <div class="feature-item mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>Topic identification
+                                </div>
+                                <div class="feature-item mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>Difficulty assessment
+                                </div>
+                                <div class="feature-item mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>Key concept extraction
+                                </div>
+                            </div>
+                            <div class="code-example">
+                                <small class="text-muted">Example:</small>
+                                <pre class="bg-dark text-light p-3 rounded mt-2"><code>curl -X GET /api/analyze/doc123 \
+  -H "Authorization: Bearer token"</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="api-card h-100">
+                    <div class="card border-0 shadow-lg h-100">
+                        <div class="card-header bg-success text-white">
+                            <div class="d-flex align-items-center">
+                                <span class="method-badge bg-danger me-3">POST</span>
+                                <h5 class="mb-0 fw-bold">/api/search</h5>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <p class="text-muted mb-3">Search through documents with natural language queries</p>
+                            <div class="endpoint-features mb-4">
+                                <div class="feature-item mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>Semantic search
+                                </div>
+                                <div class="feature-item mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>Relevance scoring
+                                </div>
+                                <div class="feature-item mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>Context extraction
+                                </div>
+                            </div>
+                            <div class="code-example">
+                                <small class="text-muted">Example:</small>
+                                <pre class="bg-dark text-light p-3 rounded mt-2"><code>curl -X POST /api/search \
+  -d '{"query": "machine learning"}' \
+  -H "Content-Type: application/json"</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section id="pricing" class="pricing-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-success mb-3">Simple, Transparent Pricing</h2>
+            <p class="lead text-muted">Choose the perfect plan for your needs. No hidden fees, cancel anytime.</p>
+        </div>
+        
+        <div class="row g-4 justify-content-center">
+            <!-- Free Plan -->
+            <div class="col-lg-3 col-md-6">
+                <div class="pricing-card h-100">
+                    <div class="card border-0 shadow-lg h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="plan-icon mb-3">
+                                <i class="fas fa-gift fs-1 text-success"></i>
+                            </div>
+                            <h3 class="fw-bold mb-3">Free</h3>
+                            <div class="price mb-4">
+                                <span class="fs-1 fw-bold text-success">₹0</span>
+                                <span class="text-muted">/month</span>
+                            </div>
+                            
+                            <ul class="list-unstyled text-start mb-4">
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    <strong>100</strong> API calls/month
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Basic document analysis
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Email support
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    5MB file limit
+                                </li>
+                                <li class="mb-2 text-muted">
+                                    <i class="fas fa-times me-2"></i>
+                                    No priority support
+                                </li>
+                            </ul>
+                            
+                            <a href="/ppr" class="btn btn-outline-success w-100 mb-3 vyugen-btn">Get Started Free</a>
+                            <small class="text-muted">No credit card required</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Starter Plan -->
+            <div class="col-lg-3 col-md-6">
+                <div class="pricing-card h-100">
+                    <div class="card border-success shadow-lg h-100 position-relative">
+                        <div class="popular-badge">
+                            <span class="badge bg-warning text-dark fs-6">Most Popular</span>
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <div class="plan-icon mb-3">
+                                <i class="fas fa-rocket fs-1 text-warning"></i>
+                            </div>
+                            <h3 class="fw-bold mb-3">Starter</h3>
+                            <div class="price mb-4">
+                                <span class="fs-1 fw-bold text-success">₹499</span>
+                                <span class="text-muted">/month</span>
+                            </div>
+                            
+                            <ul class="list-unstyled text-start mb-4">
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    <strong>5,000</strong> API calls/month
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Advanced AI analysis
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Priority email support
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    25MB file limit
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    API analytics dashboard
+                                </li>
+                            </ul>
+                            
+                            <button class="btn btn-success w-100 mb-3 vyugen-btn">Choose Starter</button>
+                            <small class="text-muted">14-day free trial</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pro Plan -->
+            <div class="col-lg-3 col-md-6">
+                <div class="pricing-card h-100">
+                    <div class="card border-0 shadow-lg h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="plan-icon mb-3">
+                                <i class="fas fa-crown fs-1 text-warning"></i>
+                            </div>
+                            <h3 class="fw-bold mb-3">Pro</h3>
+                            <div class="price mb-4">
+                                <span class="fs-1 fw-bold text-success">₹999</span>
+                                <span class="text-muted">/month</span>
+                            </div>
+                            
+                            <ul class="list-unstyled text-start mb-4">
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    <strong>25,000</strong> API calls/month
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Full analysis suite
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    24/7 chat support
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    100MB file limit
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Custom integrations
+                                </li>
+                            </ul>
+                            
+                            <button class="btn btn-outline-success w-100 mb-3 vyugen-btn">Choose Pro</button>
+                            <small class="text-muted">14-day free trial</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enterprise Plan -->
+            <div class="col-lg-3 col-md-6">
+                <div class="pricing-card h-100">
+                    <div class="card border-0 shadow-lg h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="plan-icon mb-3">
+                                <i class="fas fa-building fs-1 text-info"></i>
+                            </div>
+                            <h3 class="fw-bold mb-3">Enterprise</h3>
+                            <div class="price mb-4">
+                                <span class="fs-1 fw-bold text-success">Custom</span>
+                            </div>
+                            
+                            <ul class="list-unstyled text-start mb-4">
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    <strong>Unlimited</strong> API calls
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Custom AI models
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Dedicated support team
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Unlimited file size
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    On-premise deployment
+                                </li>
+                            </ul>
+                            
+                            <button class="btn btn-outline-success w-100 mb-3 vyugen-btn">Contact Sales</button>
+                            <small class="text-muted">Custom SLA</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="team-section py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-success mb-3">Meet the VYUGen Team</h2>
+            <p class="lead text-muted">The brilliant minds building the future of document intelligence</p>
+        </div>
+        
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-3 col-md-6">
+                <div class="team-card">
+                    <div class="card border-0 shadow-lg h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="team-avatar mb-3">
+                                <img src="" 
+                                     alt="Yuvraj Singh" class="rounded-circle">
+                            </div>
+                            <h5 class="fw-bold mb-2">Yuvraj Singh</h5>
+                            <p class="text-success fw-semibold mb-3">Full-Stack Developer & Founder</p>
+                            <p class="text-muted small mb-3">Architected the entire VYUGen platform and connected all system components seamlessly</p>
+                            <a href="https://in.linkedin.com/in/yuvraj-singh-a38637200" target="_blank" class="btn btn-outline-success btn-sm">
+                                <i class="fab fa-linkedin me-1"></i>Connect
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="team-card">
+                    <div class="card border-0 shadow-lg h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="team-avatar mb-3">
+                                <img src="" 
+                                     alt="Gurjot Kaur" class="rounded-circle">
+                            </div>
+                            <h5 class="fw-bold mb-2">Gurjot Kaur</h5>
+                            <p class="text-success fw-semibold mb-3">Database Engineer</p>
+                            <p class="text-muted small mb-3">Built and maintains the comprehensive database infrastructure that powers VYUGen</p>
+                            <a href="https://in.linkedin.com/in/gurjot-kaur-76b026223" target="_blank" class="btn btn-outline-success btn-sm">
+                                <i class="fab fa-linkedin me-1"></i>Connect
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="team-card">
+                    <div class="card border-0 shadow-lg h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="team-avatar mb-3">
+                                <img src="" 
+                                     alt="Uday Jit" class="rounded-circle">
+                            </div>
+                            <h5 class="fw-bold mb-2">Uday Jit</h5>
+                            <p class="text-success fw-semibold mb-3">ML Engineer</p>
+                            <p class="text-muted small mb-3">Developed the AI-powered search and recommendation engine that makes VYUGen intelligent</p>
+                            <a href="https://in.linkedin.com/in/uday-jit-9a6295235" target="_blank" class="btn btn-outline-success btn-sm">
+                                <i class="fab fa-linkedin me-1"></i>Connect
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="team-card">
+                    <div class="card border-0 shadow-lg h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="team-avatar mb-3">
+                                <img src="" 
+                                     alt="Vishal Sharma" class="rounded-circle">
+                            </div>
+                            <h5 class="fw-bold mb-2">Vishal Sharma</h5>
+                            <p class="text-success fw-semibold mb-3">Data Scientist</p>
+                            <p class="text-muted small mb-3">Curated and processed the datasets that train our machine learning models</p>
+                            <a href="https://in.linkedin.com/in/vishal-sharma-94648025b" target="_blank" class="btn btn-outline-success btn-sm">
+                                <i class="fab fa-linkedin me-1"></i>Connect
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Use Cases Section -->
+<section class="use-cases-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-success mb-3">Perfect For</h2>
+            <p class="lead text-muted">Trusted by organizations worldwide</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="use-case-card text-center">
+                    <div class="card border-0 shadow-lg h-100">
+                        <div class="card-body p-4">
+                            <div class="use-case-icon mb-4">
+                                <i class="fas fa-laptop-code fs-1 text-success"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3">EdTech Companies</h4>
+                            <p class="text-muted">Build intelligent learning platforms with document processing capabilities. Scale your educational technology.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="use-case-card text-center">
+                    <div class="card border-0 shadow-lg h-100">
+                        <div class="card-body p-4">
+                            <div class="use-case-icon mb-4">
+                                <i class="fas fa-university fs-1 text-warning"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3">Universities</h4>
+                            <p class="text-muted">Digitize and analyze academic papers, theses, and research documents at institutional scale.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="use-case-card text-center">
+                    <div class="card border-0 shadow-lg h-100">
+                        <div class="card-body p-4">
+                            <div class="use-case-icon mb-4">
+                                <i class="fas fa-microscope fs-1 text-info"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3">Researchers</h4>
+                            <p class="text-muted">Extract insights and search through vast collections of academic literature with AI precision.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5 bg-gradient-success text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h2 class="display-6 fw-bold mb-3">Ready to Transform Your Documents?</h2>
+                <p class="lead mb-0">Join thousands of developers building the future of academic technology with VYUGen API</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="/ppr" class="btn btn-warning btn-lg me-3 vyugen-btn">
+                    <i class="fas fa-rocket me-2"></i>Start Free
+                </a>
+                <a href="#api-docs" class="btn btn-outline-light btn-lg vyugen-btn">
+                    <i class="fas fa-book me-2"></i>View Docs
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer-section py-4 bg-dark text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="mb-0">&copy; 2025 VYUGen API. Built with ❤️ in India. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <div class="social-links">
+                    <a href="https://github.com" class="text-white-50 me-3" target="_blank">
+                        <i class="fab fa-github fs-5"></i>
+                    </a>
+                    <a href="https://linkedin.com" class="text-white-50 me-3" target="_blank">
+                        <i class="fab fa-linkedin fs-5"></i>
+                    </a>
+                    <a href="mailto:contact@vyugen.com" class="text-white-50">
+                        <i class="fas fa-envelope fs-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>

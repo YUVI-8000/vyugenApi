@@ -1,0 +1,68 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-gradient-success sticky-top shadow-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold fs-3" href="/home" style="text-decoration: line-through;">
+            <i class="fas fa-graduation-cap me-2 text-warning"></i>
+            VYU<span class="text-warning">Gen</span> API
+        </a>
+        
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+            <ul class="navbar-nav me-auto mt-2 mt-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold text-white" href="https://vyu-gen.vercel.app/home">
+                        <i class="fas fa-home me-1"></i>vyugen classic
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold text-white" href="/ppr">
+                        <i class="fas fa-search me-1"></i>Browse Papers
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold text-white" href="/new">
+                        <i class="fas fa-plus-circle me-1"></i>Add Paper
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold text-white" href="#api-docs">
+                        <i class="fas fa-code me-1"></i>API Docs
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold text-white" href="#pricing">
+                        <i class="fas fa-tag me-1"></i>Pricing
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="d-flex align-items-center gap-3">
+                <!-- Keep original search form -->
+                <form class="d-flex" method="post" action="/search">
+                    <div class="input-group">
+                        <input class="form-control bg-white border-0" 
+                               name="sub" type="text" 
+                               placeholder="Search papers..."
+                               style="border-radius: 25px 0 0 25px;">
+                        <button class="btn btn-warning border-0 fw-bold" 
+                                type="submit" 
+                                style="border-radius: 0 25px 25px 0;">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="social-links">
+                    <a href="https://github.com" class="text-white me-2" target="_blank">
+                        <i class="fab fa-github fs-5"></i>
+                    </a>
+                    <a href="https://linkedin.com" class="text-white" target="_blank">
+                        <i class="fab fa-linkedin fs-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>

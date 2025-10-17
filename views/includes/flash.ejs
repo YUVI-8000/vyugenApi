@@ -1,0 +1,25 @@
+<% if(success && success.length) { %>
+    <div class="alert alert-success alert-dismissible fade show mx-3 mt-3 vyugen-alert border-0 shadow-lg" role="alert">
+        <div class="d-flex align-items-center">
+            <i class="fas fa-check-circle me-3 fs-4"></i>
+            <div>
+                <strong>Success!</strong>
+                <div><%= success %></div>
+            </div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<% } %>
+
+<% if(error && error.length) { %>
+    <div class="alert alert-danger alert-dismissible fade show mx-3 mt-3 vyugen-alert border-0 shadow-lg" role="alert">
+        <div class="d-flex align-items-center">
+            <i class="fas fa-exclamation-circle me-3 fs-4"></i>
+            <div>
+                <strong>Error!</strong>
+                <div><%= error %></div>
+            </div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<% } %>
